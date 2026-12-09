@@ -1,0 +1,447 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #222;
+}
+
+
+
+
+
+
+
+/* BREADCRUMB */
+
+
+/* PRODUCT WRAPPER */
+.product-wrapper {
+  display: flex;
+  gap: 30px;
+  padding: 30px;
+}
+
+/* LEFT COLUMN */
+.left-column {
+  width: 45%;
+}
+
+.image-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+/* PRODUCT IMAGE – FLIPKART STYLE */
+.gallery {
+  width: 100%;
+  height: 480px;
+  /* 🔑 Fixed height like Flipkart */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 6px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* 🔥 MOST IMPORTANT */
+  border-radius: 6px;
+}
+
+
+.wishlist {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #fff;
+  border: 1px solid #d4af37;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  cursor: pointer;
+  color: transparent;
+  /* 👈 transparent heart */
+  -webkit-text-stroke: 1.5px #999;
+  /* outline heart */
+}
+
+.wishlist.active {
+  color: #c2185b;
+  /* royal red */
+  -webkit-text-stroke: 0;
+}
+
+.trust-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 10px;
+  color: #4caf50;
+}
+
+/* RIGHT COLUMN */
+.right-column {
+  width: 55%;
+}
+
+.card {
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.rating span {
+  font-size: 13px;
+  color: #777;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* SIZE BUTTONS */
+.sizes button {
+  padding: 8px 14px;
+  margin: 6px 6px 0 0;
+  border: 1px solid #aaa;
+  background: #fff;
+  cursor: pointer;
+}
+
+.sizes button:hover {
+  border-color: #000;
+}
+
+/* VIEW SIZE CHART LINK */
+.size-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #007185;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+
+
+/* PRODUCT HIGHLIGHTS */
+.highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  list-style: none;
+  font-size: 14px;
+}
+
+/* SPEC TABLE */
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specs td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+/* ACTION BAR (MOVED TO TOP) */
+.right-column .action-bar {
+  background: #fff;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  /* Matches other cards */
+  z-index: 10;
+}
+
+
+
+
+.action-bar button {
+  flex: 1;
+}
+
+
+/* SECTIONS */
+.section {
+  padding: 30px;
+  background: #fff;
+  margin-top: 15px;
+}
+
+.section h2 {
+  margin-bottom: 15px;
+}
+
+/* REVIEWS */
+.review {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* RELATED */
+.product-grid,
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 per row */
+  gap: 20px;
+}
+
+.related-card {
+  text-align: center;
+}
+
+.related-card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* MODAL (CRITICAL PART) */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  max-width: 420px;
+  width: 90%;
+  position: relative;
+  animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-content img {
+  max-width: 100%;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.back-btn {
+  margin: 15px 30px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  color: #007185;
+  cursor: pointer;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.related-card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.related-card:hover {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.related-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.related-card p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.price {
+  color: #b12704;
+}
+
+.card {
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    height: 320px;
+  }
+}
+
+.zoom-container {
+  width: 100%;
+  height: 520px;
+  /* Perfect Flipkart size */
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* 🔑 NO CROP */
+  transition: transform 0.4s ease;
+  cursor: zoom-in;
+}
+
+/* RELATED */
+.product-grid,
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 per row */
+  gap: 20px;
+}
+
+.product-card,
+.related-card {
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.product-card:hover,
+.related-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img,
+.related-card img {
+  width: 100%;
+  height: 360px;
+  /* 🔑 FIXED HEIGHT */
+  object-fit: contain;
+  /* FULL LEHENGA VISIBLE */
+  transition: transform 0.4s ease;
+  background: #ffffff;
+}
+
+.product-card:hover img,
+.related-card:hover img {
+  transform: scale(1.15);
+}
+
+@media (max-width: 1024px) {
+
+  .product-grid,
+  .related-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .product-grid,
+  .related-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-card img,
+  .related-card img {
+    height: 260px;
+  }
+}
+
+/* UNIVERSAL BLACK BUTTON STYLE */
+button, .cart, .buy, .size-chart-btn, .back-btn, .sizes button {
+  display: inline-block !important;
+  padding: 12px 28px !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.2px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  text-align: center !important;
+}
+
+button:hover, .cart:hover, .buy:hover, .size-chart-btn:hover, .back-btn:hover, .sizes button:hover {
+  background: #333333 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.sizes button {
+  padding: 8px 16px !important;
+  margin: 0 8px 8px 0 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.action-bar-card {
+  padding: 0 !important;
+  margin-bottom: 20px;
+}
+
+.action-bar {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+}
+
+.action-bar button {
+  flex: 1;
+}

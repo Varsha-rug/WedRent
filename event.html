@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>WEDRENT | Wedding Event Essentials</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;500&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="js/common.js?v=3"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ===== TYPES SECTION ===== */
+
+    .event-types {
+      padding: 80px 60px;
+      background: #fdfdfb;
+    }
+
+    .event-types h2 {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      margin-bottom: 60px;
+    }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .type-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .type-card img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      transition: 0.4s ease;
+    }
+
+    .type-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .type-overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 40px 30px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      color: white;
+      text-align: center;
+    }
+
+    .type-overlay h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .type-overlay span {
+      font-size: 14px;
+      opacity: 0.85;
+      display: block;
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1100px) {
+      .types-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:600px) {
+      .types-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .event-types {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-flex">
+      <div class="logo">
+        WEDRENT
+        <span>Wedding Rentals</span>
+      </div>
+
+      <nav class="nav-container">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="account.html">My Account</a></li>
+          <li><a href="#" class="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero page-hero" style="
+        height: 85vh;
+        background:
+            linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+            url('images/event/event2.jpg');
+        background-size: cover;
+        background-position: center;
+    ">
+    <div class="hero-content hero-ultra-left">
+      <h1 class="luxury-title handwriting">
+        Event Essentials
+      </h1>
+      <p class="luxury-subtitle handwriting-sub">
+        Complete your celebration with premium seating, grand dining setups and structural essentials designed for
+        luxury weddings.
+      </p>
+      <div class="hero-actions">
+        <button class="back-btn" onclick="history.back()">← Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPES SECTION -->
+  <section class="event-types">
+    <h2>Our Categories</h2>
+
+    <div class="types-grid">
+
+      <!-- Seating -->
+      <div class="type-card" onclick="location.href='seating.html'">
+        <img src="images/event/seat1.jpg" alt="Seating">
+        <div class="type-overlay">
+          <h3>Seating</h3>
+          <span>Luxury Chairs & Sofas</span>
+        </div>
+      </div>
+
+      <!-- Dining -->
+      <div class="type-card" onclick="location.href='dining.html'">
+        <img src="images/event/dining/dining.jpg" alt="Dining">
+        <div class="type-overlay">
+          <h3>Dining Setup</h3>
+          <span>Grand Tables & Layouts</span>
+        </div>
+      </div>
+
+      <!-- Flooring -->
+      <div class="type-card" onclick="location.href='flooring.html'">
+        <img src="images/event/floor.jpg" alt="Flooring">
+        <div class="type-overlay">
+          <h3>Flooring & Carpets</h3>
+          <span>Premium Floor Covers</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 WEDRENT — Wedding Event & Fashion Rental System</p>
+  </footer>
+
+</body>
+
+</html>

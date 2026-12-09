@@ -1,0 +1,176 @@
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#f8f6f3;
+  padding:60px 8%;
+}
+
+/* Hero */
+
+.hero{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.hero h1{
+  font-family:'Cinzel', serif;
+  letter-spacing:3px;
+  font-size:32px;
+}
+
+.hero p{
+  color:#777;
+  margin-top:10px;
+}
+
+/* Collection */
+
+.collection{
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+  justify-content:center;
+}
+
+.product-card{
+  width:240px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.product-card img{
+  width:100%;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.product-card:hover{
+  transform:translateY(-5px);
+}
+
+.product-card h3{
+  font-size:16px;
+  margin:10px 0 5px;
+}
+
+.product-card p{
+  color:#b48a57;
+  font-weight:500;
+}
+
+/* Detail Page */
+
+.detail-wrapper{
+  display:flex;
+  gap:60px;
+  flex-wrap:wrap;
+  margin-bottom:100px;
+}
+
+.detail-image img{
+  width:450px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.detail-info{
+  max-width:550px;
+}
+
+.detail-info h2{
+  font-family:'Cinzel', serif;
+  letter-spacing:2px;
+}
+
+.price{
+  font-size:24px;
+  color:#b48a57;
+  margin:10px 0;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#888;
+  margin-left:10px;
+}
+
+.desc{
+  margin:20px 0;
+  color:#555;
+  line-height:1.6;
+}
+
+.sizes{
+  margin:20px 0;
+}
+
+.size-btn{
+  padding:8px 15px;
+  border:1px solid #b48a57;
+  background:white;
+  margin:5px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.size-btn:hover,
+.size-btn.active{
+  background:#b48a57;
+  color:white;
+}
+
+.buttons{
+  margin-top:30px;
+}
+
+.cart-btn,
+.rent-btn{
+  padding:12px 25px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  margin-right:15px;
+  font-weight:500;
+}
+
+.cart-btn{
+  background:#222;
+  color:white;
+}
+
+.rent-btn{
+  background:#b48a57;
+  color:white;
+}
+
+/* Related */
+
+.related-title{
+  font-family:'Cinzel', serif;
+  margin-bottom:30px;
+}
+
+.related-products{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.related-card{
+  width:220px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.related-card img{
+  width:100%;
+  border-radius:12px;
+}
+
+.related-card:hover{
+  transform:translateY(-5px);
+}
+
+.related-card p{
+  color:#b48a57;
+}

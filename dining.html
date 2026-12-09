@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dining | WEDRENT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="js/common.js?v=2"></script>
+</head>
+
+<body>
+
+  <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                WEDRENT
+                <span>Wedding Rentals</span>
+            </div>
+            
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="#" class="logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+  <section class="shop-section">
+
+    <!-- FILTER SIDEBAR -->
+    <aside class="filters">
+      <h3>Filters</h3>
+
+      <div class="filter-block">
+        <h4>Price (₹)</h4>
+        <label><input type="radio" name="priceFilter" value="all" checked> All Prices</label>
+        <label><input type="radio" name="priceFilter" value="0-10000"> Below 10,000</label>
+        <label><input type="radio" name="priceFilter" value="10000-15000"> 10,000 – 15,000</label>
+        <label><input type="radio" name="priceFilter" value="15000-999999"> Above 15,000</label>
+      </div>
+
+      <div class="filter-block">
+        <h4>Customer Ratings</h4>
+        <label><input type="checkbox"> ⭐ 4 & above</label>
+        <label><input type="checkbox"> ⭐ 3 & above</label>
+      </div>
+    </aside>
+
+    <!-- PRODUCT AREA -->
+    <div class="products-area">
+
+      <!-- SORT BAR -->
+      <div class="sort-bar">
+        <span>Sort By:</span>
+        <select id="sortSelect">
+          <option value="popularity">Popularity</option>
+          <option value="price_low">Price -- Low to High</option>
+          <option value="price_high">Price -- High to Low</option>
+        </select>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div class="products-grid" id="productGrid">
+        <!-- Products will be loaded here via JavaScript -->
+      </div>
+
+      <!-- LOAD MORE -->
+      <div class="load-more">
+        <button id="loadMoreBtn">Load More</button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+    const category = 'essentials_dining';
+    const grid = document.getElementById("productGrid");
+    const sortSelect = document.getElementById("sortSelect");
+    const priceFilters = document.getElementsByName("priceFilter");
+
+    function loadProducts() {
+      let sort = sortSelect.value;
+      let minPrice = "";
+      let maxPrice = "";
+
+      // Get selected price filter
+      priceFilters.forEach(radio => {
+        if (radio.checked) {
+          const val = radio.value;
+          if (val !== "all") {
+            [minPrice, maxPrice] = val.split("-");
+          }
+        }
+      });
+
+      let url = `backend/get_products.php?category=${category}&sort=${sort}&min_price=${minPrice}&max_price=${maxPrice}`;
+
+      grid.innerHTML = "<p>Loading products...</p>";
+
+      fetch(url)
+        .then(res => res.json())
+        .then(products => {
+          if (products.length === 0) {
+            grid.innerHTML = "<p>No products found matching your criteria.</p>";
+            return;
+          }
+
+          grid.innerHTML = "";
+          products.forEach(product => {
+            const card = `
+                <a href="dining-detail.html?id=${product.id}">
+                    <div class="product-card">
+                        <div class="img-box">
+                            <img src="${product.main_image}" alt="${product.name}">
+                        </div>
+                        <h4>${product.name}</h4>
+                        <div class="rating">⭐⭐⭐⭐☆ <span>(100+)</span></div>
+                        <div class="price">₹${parseInt(product.price).toLocaleString()} / ${product.rental_days} Days</div>
+                    </div>
+                </a>
+            `;
+            grid.innerHTML += card;
+          });
+        })
+        .catch(err => {
+          console.error("Error fetching products:", err);
+          grid.innerHTML = "<p>Error loading products.</p>";
+        });
+    }
+
+    // Event Listeners
+    sortSelect.addEventListener("change", loadProducts);
+    priceFilters.forEach(radio => radio.addEventListener("change", loadProducts));
+
+    // Initial Load
+    document.addEventListener("DOMContentLoaded", loadProducts);
+  </script>
+
+  <footer class="footer">
+    <p>© 2026 WEDRENT — Wedding Event & Fashion Rental System</p>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+/* Rental Form Modal Styles */
+#rentalModal,
+#cartRentalModal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#rentalModal .modal-content,
+#cartRentalModal .modal-content {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+#rentalModal .close-header,
+#cartRentalModal .close-header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #1a1a1a;
+    color: white;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 0 8px 0 0;
+    transition: background 0.3s ease;
+}
+
+#rentalModal .close-header:hover,
+#cartRentalModal .close-header:hover {
+    background: #333;
+}
+
+#rentalModal h3,
+#cartRentalModal h3 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 18px;
+}
+
+#rentalModal .form-group,
+#cartRentalModal .form-group {
+    margin-bottom: 15px;
+}
+
+#rentalModal label,
+#cartRentalModal label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #666;
+}
+
+#rentalModal input,
+#rentalModal textarea,
+#cartRentalModal input,
+#cartRentalModal textarea,
+#cartRentalModal select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+#rentalModal input:focus,
+#rentalModal textarea:focus,
+#cartRentalModal input:focus,
+#cartRentalModal textarea:focus,
+#cartRentalModal select:focus {
+    border-color: #1a1a1a;
+}
+
+#rentalModal textarea,
+#cartRentalModal textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+#rentalModal .send-btn,
+#cartRentalModal .send-btn {
+    background: #1a1a1a !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    font-size: 14px !important;
+    margin-top: 10px !important;
+    width: 100% !important;
+    transition: background 0.3s ease !important;
+}
+
+#rentalModal .send-btn:hover,
+#cartRentalModal .send-btn:hover {
+    background: #333 !important;
+    transform: none !important;
+}

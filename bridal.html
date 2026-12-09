@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bridal Wear | WEDRENT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="js/common.js?v=2"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ===== TYPES SECTION ===== */
+
+        .bridal-types {
+            padding: 80px 60px;
+            background: #fdf6f7;
+        }
+
+        .bridal-types h2 {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            margin-bottom: 60px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .type-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: 0.4s ease;
+        }
+
+        .type-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .type-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .type-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            color: white;
+        }
+
+        .type-overlay h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .type-overlay span {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1100px) {
+            .types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                WEDRENT
+                <span>Wedding Rentals</span>
+            </div>
+            
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="#" class="logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero page-hero" style="
+        height: 80vh;
+        background:
+            linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+            url('images/bridal/hero.png');
+        background-size: cover;
+        background-position: center;
+    ">
+        <div class="hero-content hero-ultra-left">
+            <h1 class="luxury-title handwriting">
+                Bridal Wear
+            </h1>
+            <p class="luxury-subtitle handwriting-sub">
+                Discover hand-picked bridal Outfits for your perfect wedding look
+            </p>
+        </div>
+    </section>
+
+    <!-- TYPES SECTION -->
+    <section class="bridal-types">
+        <h2>Bridal Dress Types</h2>
+
+        <div class="types-grid">
+
+            <!-- Lehengas -->
+            <div class="type-card" onclick="location.href='lehenga.html'">
+                <img src="images/bridal/lehenga/lehenga01.jpg" alt="Lehengas">
+                <div class="type-overlay">
+                    <h3>Lehengas</h3>
+                    <span>Royal & Regal Sets</span>
+                </div>
+            </div>
+
+            <!-- Gowns -->
+            <div class="type-card" onclick="location.href='gowns.html'">
+                <img src="images/gowns/gown01.jpg" alt="Gowns">
+                <div class="type-overlay">
+                    <h3>Gowns</h3>
+                    <span>Western Elegance</span>
+                </div>
+            </div>
+
+            <!-- Sarees -->
+            <div class="type-card" onclick="location.href='sarees.html'">
+                <img src="images/sarees/saree01.jpg" alt="Sarees">
+                <div class="type-overlay">
+                    <h3>Sarees</h3>
+                    <span>Traditional Grace</span>
+                </div>
+            </div>
+
+            <!-- Shararas -->
+            <div class="type-card" onclick="location.href='shararas.html'">
+                <img src="images/bridal/sharara.jpg" alt="Shararas">
+                <div class="type-overlay">
+                    <h3>Shararas</h3>
+                    <span>Handcrafted Beauty</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 WEDRENT — Wedding Event & Fashion Rental System</p>
+    </footer>
+
+    <script src="js/common.js?v=3"></script>
+</body>
+
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart | WEDRENT</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="rental-form.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background: #fcfcfc;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .cart-item img {
+            width: 120px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 30px;
+        }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .item-price {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #b8860b;
+        }
+
+        .cart-summary {
+            background: #fff;
+            padding: 28px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-summary h3.summary-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .price-row .label {
+            color: #555;
+        }
+
+        .price-row .value {
+            font-weight: 500;
+            color: #222;
+        }
+
+        .price-row.discount .value {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .price-row.delivery .value {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .fees-section {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 4px 0;
+        }
+
+        .fees-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #444;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .fees-header .chevron {
+            font-size: 0.7rem;
+            color: #888;
+            transition: transform 0.25s ease;
+        }
+
+        .fees-breakdown {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+        }
+
+        .fees-breakdown.open {
+            max-height: 120px;
+        }
+
+        .fee-sub-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0 0;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px dashed #ddd;
+            margin: 10px 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0 6px;
+            border-top: 2px solid #1a1a1a;
+            margin-top: 8px;
+        }
+
+        .total-row .label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .total-row .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .savings-note {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #2e7d32;
+            background: #e8f5e9;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-top: 14px;
+            font-weight: 500;
+        }
+
+        .checkout-btn {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 100px 0;
+        }
+    </style>
+    <script src="js/common.js?v=2"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                WEDRENT
+                <span>Wedding Rentals</span>
+            </div>
+
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="#" class="logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="cart-container">
+        <h1 class="handwriting" style="font-size: 3rem; text-align: center; margin-bottom: 40px;">Your Selection</h1>
+
+        <div id="cartItems">
+            <!-- JS will load items here -->
+        </div>
+
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <h3 class="summary-title">Price Details</h3>
+
+            <!-- MRP -->
+            <div class="price-row">
+                <span class="label">MRP</span>
+                <span class="value" id="mrpDisplay">&#8377;0</span>
+            </div>
+
+            <!-- Fees with expandable breakdown -->
+            <div class="fees-section">
+                <div class="fees-header" onclick="toggleFees()">
+                    <span>Fees <small style="color:#aaa;font-size:0.75rem;">(click to expand)</small></span>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span id="feesTotal" style="font-weight:500;color:#222;font-size:0.95rem;">&#8377;0</span>
+                        <span class="chevron" id="feesChevron">&#9660;</span>
+                    </div>
+                </div>
+                <div class="fees-breakdown" id="feesBreakdown">
+                    <div class="fee-sub-row">
+                        <span>Handling Fee</span>
+                        <span id="handlingFee">&#8377;0</span>
+                    </div>
+                    <div class="fee-sub-row">
+                        <span>Platform Fee</span>
+                        <span id="platformFee">&#8377;0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discount -->
+            <div class="price-row discount">
+                <span class="label">Discount</span>
+                <span class="value" id="discountDisplay">- &#8377;0</span>
+            </div>
+
+            <!-- Delivery -->
+            <div class="price-row delivery">
+                <span class="label">Delivery Charge</span>
+                <span class="value">FREE</span>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Grand Total -->
+            <div class="total-row">
+                <span class="label">Total Amount</span>
+                <span class="value" id="totalPrice">&#8377;0</span>
+            </div>
+
+            <!-- Savings note -->
+            <div class="savings-note" id="savingsNote">&#127881; You save &#8377;0 on this order!</div>
+
+            <button class="checkout-btn" onclick="openCartRentalModal()">Proceed to Rental</button>
+        </div>
+    </div>
+
+    <!-- CART RENTAL DETAILS MODAL -->
+    <div id="cartRentalModal"
+        style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 20px;">
+        <div class="modal-content"
+            style="background: #fdfdfb; padding: 30px; border-radius: 8px; width: 100%; max-width: 450px; position: relative; max-height: 90vh; overflow-y: auto;">
+            <span onclick="closeCartRentalModal()" class="close-header"
+                style="position: absolute; top: 0; right: 0; background: #1a1a1a; color: white; padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: bold; text-transform: uppercase;">CLOSE</span>
+            <h3 style="margin-top: 30px; margin-bottom: 20px; color: #333; font-size: 18px;">Rental Details</h3>
+            <form id="cartRentalForm">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #444;">Your Name (required)</label>
+                    <input type="text" name="name" required
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #444;">Your Email (required)</label>
+                    <input type="email" name="email" required
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #444;">Phone Number (required)</label>
+                    <input type="tel" name="phone" required
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #444;">Function Date (required)</label>
+                    <input type="date" name="function_date" required
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #444;">Number of Rental Days
+                        (required)</label>
+                    <input type="number" name="rental_days_count" min="1" max="30" required
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"
+                        placeholder="e.g. 3">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #444;">Your Address</label>
+                    <textarea name="address"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; height: 80px; resize: none;"></textarea>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #444;">Your Message</label>
+                    <textarea name="message"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; height: 80px; resize: none;"></textarea>
+                </div>
+                <button type="submit" class="send-btn">PROCEED TO PAYMENT</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const user = checkSession();
+        if (!user) { /* redirect handled */ }
+
+        function loadCart() {
+            if (!user) return;
+            fetch(`backend/get_cart.php?user_id=${user.id}`)
+                .then(res => res.json())
+                .then(items => {
+                    const container = document.getElementById("cartItems");
+                    if (items.length === 0) {
+                        container.innerHTML = `
+                        <div class="empty-cart">
+                            <h2>Your cart is empty</h2>
+                            <p>Discover something beautiful to wear.</p>
+                            <a href="index.html" class="btn-outline" style="display: inline-block; margin-top: 20px;">Browse Collection</a>
+                        </div>
+                    `;
+                        document.getElementById("cartSummary").style.display = "none";
+                        return;
+                    }
+
+                    container.innerHTML = "";
+                    let total = 0;
+                    items.forEach(item => {
+                        total += parseInt(item.price);
+                        container.innerHTML += `
+                        <div class="cart-item">
+                            <img src="${item.main_image}">
+                            <div class="item-info">
+                                <h3>${item.name}</h3>
+                                <p>Category: ${item.category.toUpperCase()}</p>
+                                <p>Rental: ${item.rental_start} to ${item.rental_end}</p>
+                            </div>
+                            <div style="margin-right: 40px;">
+                                <div class="item-price">₹${parseInt(item.price).toLocaleString()}</div>
+                            </div>
+                            <button class="remove-btn" onclick="removeItem(${item.cart_id})">Remove</button>
+                        </div>
+                    `;
+                    });
+
+                    // Price breakdown calculations
+                    const mrp = total;
+                    const handlingFee = Math.round(mrp * 0.02);   // 2% handling fee
+                    const platformFee = 49;                        // flat ₹49 platform fee
+                    const fees = handlingFee + platformFee;
+                    const discount = Math.round(mrp * 0.05);   // 5% discount
+                    const grandTotal = mrp + fees - discount;
+
+                    document.getElementById('mrpDisplay').innerText = `₹${mrp.toLocaleString()}`;
+                    document.getElementById('feesTotal').innerText = `₹${fees.toLocaleString()}`;
+                    document.getElementById('handlingFee').innerText = `₹${handlingFee.toLocaleString()}`;
+                    document.getElementById('platformFee').innerText = `₹${platformFee.toLocaleString()}`;
+                    document.getElementById('discountDisplay').innerText = `- ₹${discount.toLocaleString()}`;
+                    document.getElementById('totalPrice').innerText = `₹${grandTotal.toLocaleString()}`;
+                    document.getElementById('savingsNote').innerText = `🎉 You save ₹${discount.toLocaleString()} on this order!`;
+                    document.getElementById('cartSummary').style.display = 'block';
+
+                    window.cartTotal = grandTotal;
+                });
+        }
+
+        function removeItem(cartId) {
+            if (!confirm("Remove this item?")) return;
+
+            const formData = new FormData();
+            formData.append("cart_id", cartId);
+
+            fetch("backend/remove_from_cart.php", {
+                method: "POST",
+                body: formData
+            })
+                .then(res => res.json())
+                .then(data => {
+                    loadCart();
+                });
+        }
+
+        function openCartRentalModal() {
+            document.getElementById("cartRentalModal").style.display = "flex";
+        }
+
+        function closeCartRentalModal() {
+            document.getElementById("cartRentalModal").style.display = "none";
+        }
+
+        function toggleFees() {
+            const bd = document.getElementById("feesBreakdown");
+            const ch = document.getElementById("feesChevron");
+            bd.classList.toggle("open");
+            ch.style.transform = bd.classList.contains("open") ? "rotate(180deg)" : "";
+        }
+
+        document.getElementById("cartRentalForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            // Close modal and proceed to payment with total
+            closeCartRentalModal();
+            alert("Details saved! Redirecting to Payment Gateway...");
+            window.location.href = "payment.html?price=" + (window.cartTotal || 0);
+        });
+
+        document.addEventListener("DOMContentLoaded", loadCart);
+    </script>
+
+</body>
+
+</html>

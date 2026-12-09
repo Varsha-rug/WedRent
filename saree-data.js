@@ -1,0 +1,122 @@
+const sarees = [
+  {
+    id: "s1",
+    name: "Red Banarasi Silk Saree",
+    price: "₹8,500",
+    color: "Red",
+    fabric: "Silk",
+    occasion: "Wedding",
+    rentalDays: 3,
+    image: "images/sarees/saree1.jpg",
+    description: "Elegant red Banarasi silk saree, perfect for weddings and festive occasions.",
+    highlights: ["Premium Silk", "Traditional Design", "Dry Clean Only"]
+  },
+  {
+    id: "s2",
+    name: "Royal Blue Chiffon Saree",
+    price: "₹6,500",
+    color: "Royal Blue",
+    fabric: "Chiffon",
+    occasion: "Party",
+    rentalDays: 2,
+    image: "images/sarees/saree2.jpg",
+    description: "Flowy royal blue chiffon saree ideal for evening parties.",
+    highlights: ["Lightweight", "Party Wear", "Hand Wash Only"]
+  },
+  {
+    id: "s3",
+    name: "Pastel Pink Georgette Saree",
+    price: "₹7,000",
+    color: "Pastel Pink",
+    fabric: "Georgette",
+    occasion: "Reception",
+    rentalDays: 3,
+    image: "images/sarees/saree3.jpg",
+    description: "Soft pastel pink georgette saree, elegant for receptions.",
+    highlights: ["Premium Georgette", "Party Wear", "Dry Clean Recommended"]
+  },
+  {
+    id: "s4",
+    name: "Golden Sequin Saree",
+    price: "₹9,500",
+    color: "Gold",
+    fabric: "Sequins",
+    occasion: "Gala",
+    rentalDays: 3,
+    image: "images/sarees/saree4.jpg",
+    description: "Shimmering golden sequin saree for gala events and parties.",
+    highlights: ["Eye-catching Sequins", "Party Wear", "Dry Clean Only"]
+  },
+  {
+    id: "s5",
+    name: "Emerald Green Cotton Saree",
+    price: "₹5,000",
+    color: "Emerald Green",
+    fabric: "Cotton",
+    occasion: "Casual",
+    rentalDays: 2,
+    image: "images/sarees/saree5.jpg",
+    description: "Comfortable cotton saree in emerald green for casual events.",
+    highlights: ["Comfortable Cotton", "Daily Wear", "Machine Washable"]
+  },
+  {
+    id: "s6",
+    name: "Ivory Lace Saree",
+    price: "₹8,000",
+    color: "Ivory",
+    fabric: "Lace",
+    occasion: "Reception",
+    rentalDays: 3,
+    image: "images/sarees/saree6.jpg",
+    description: "Elegant ivory lace saree suitable for receptions.",
+    highlights: ["Delicate Lace", "Reception Wear", "Hand Wash Only"]
+  },
+  {
+    id: "s7",
+    name: "Pink Organza Saree",
+    price: "₹7,500",
+    color: "Pink",
+    fabric: "Organza",
+    occasion: "Party",
+    rentalDays: 2,
+    image: "images/sarees/saree7.jpg",
+    description: "Light pink organza saree perfect for parties.",
+    highlights: ["Sheer Fabric", "Evening Wear", "Dry Clean Recommended"]
+  },
+  {
+    id: "s8",
+    name: "Sky Blue Silk Saree",
+    price: "₹8,200",
+    color: "Sky Blue",
+    fabric: "Silk",
+    occasion: "Wedding",
+    rentalDays: 3,
+    image: "images/sarees/saree8.jpg",
+    description: "Soft sky blue silk saree designed for wedding ceremonies.",
+    highlights: ["Premium Silk", "Wedding Wear", "Dry Clean Only"]
+  },
+  {
+    id: "s9",
+    name: "Maroon Velvet Saree",
+    price: "₹9,000",
+    color: "Maroon",
+    fabric: "Velvet",
+    occasion: "Festive",
+    rentalDays: 3,
+    image: "images/sarees/saree9.jpg",
+    description: "Rich maroon velvet saree ideal for festive occasions.",
+    highlights: ["Luxurious Velvet", "Festive Wear", "Dry Clean Only"]
+  },
+  {
+    id: "s10",
+    name: "Peach Net Saree",
+    price: "₹6,800",
+    color: "Peach",
+    fabric: "Net",
+    occasion: "Cocktail",
+    rentalDays: 2,
+    image: "images/sarees/saree10.jpg",
+    description: "Peach net saree suitable for cocktail parties and gatherings.",
+    highlights: ["Soft Net", "Party Wear", "Hand Wash Recommended"]
+  }
+];

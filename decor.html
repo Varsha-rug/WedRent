@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WEDRENT | Decor Collection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;500&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="js/common.js?v=3"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ===== TYPES SECTION ===== */
+
+        .decor-types {
+            padding: 80px 60px;
+            background: #f8fbf8;
+        }
+
+        .decor-types h2 {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            margin-bottom: 60px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .type-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: 0.4s ease;
+        }
+
+        .type-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .type-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .type-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            color: white;
+        }
+
+        .type-overlay h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .type-overlay span {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1100px) {
+            .types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                WEDRENT
+                <span>Wedding Rentals</span>
+            </div>
+            
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="#" class="logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero page-hero" style="
+        height: 80vh;
+        background:
+            linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+            url('images/decor/hero.jpg');
+        background-size: cover;
+        background-position: center;
+    ">
+        <div class="hero-content hero-ultra-left">
+            <h1 class="luxury-title handwriting">
+                Decor Collection
+            </h1>
+            <p class="luxury-subtitle handwriting-sub">
+                Elevate your wedding venue with premium stage backdrops, elegant seating, floral artistry and grand
+                lighting arrangements.
+            </p>
+        </div>
+    </section>
+
+    <!-- TYPES SECTION -->
+    <section class="decor-types">
+        <h2>Decor Styles</h2>
+
+        <div class="types-grid">
+
+            <!-- Backdrops -->
+            <div class="type-card" onclick="location.href='backdrop.html'">
+                <img src="images/decor/backdrop/backdrop2.jpg" alt="Backdrops">
+                <div class="type-overlay">
+                    <h3>Stage Backdrops</h3>
+                    <span>Royal & Grand Setups</span>
+                </div>
+            </div>
+
+            <!-- Furniture -->
+            <div class="type-card" onclick="location.href='furniture.html'">
+                <img src="images/decor/furniture/furniture1.jpg" alt="Furniture">
+                <div class="type-overlay">
+                    <h3>Furniture Rentals</h3>
+                    <span>Elegant Seating</span>
+                </div>
+            </div>
+
+            <!-- Floral -->
+            <div class="type-card" onclick="location.href='floral.html'">
+                <img src="images/decor/floral/floral1.jpg" alt="Floral">
+                <div class="type-overlay">
+                    <h3>Floral Decor</h3>
+                    <span>Artistic Arrangements</span>
+                </div>
+            </div>
+
+            <!-- Lighting -->
+            <div class="type-card" onclick="location.href='lighting.html'">
+                <img src="images/decor/lighting/light1.jpg" alt="Lighting">
+                <div class="type-overlay">
+                    <h3>Lighting & Accessories</h3>
+                    <span>Grand Ambient Glow</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 WEDRENT — Wedding Event & Fashion Rental System</p>
+    </footer>
+
+</body>
+
+</html>

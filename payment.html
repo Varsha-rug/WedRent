@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Gateway | WEDRENT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="js/common.js?v=2"></script>
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 80px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .payment-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: #1a1a1a;
+        }
+
+        .order-summary {
+            background: #fdfdfb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .option-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option-card:hover {
+            border-color: #d4af37;
+            background: #fdfaf0;
+        }
+
+        .option-card img {
+            height: 40px;
+            margin-bottom: 10px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            background: #1a1a1a;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                WEDRENT
+                <span>Wedding Rentals</span>
+            </div>
+
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="#" class="logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="payment-container">
+            <div class="payment-header">
+                <h2>Secure Checkout</h2>
+                <p>Choose your preferred payment method</p>
+            </div>
+
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="orderProduct" style="margin-top: 10px; font-weight: 500;">Product Loading...</div>
+                <div id="orderTotal" style="font-size: 24px; color: #b12704; font-weight: bold; margin-top: 10px;">
+                    Total: ₹0</div>
+            </div>
+
+            <div class="payment-options">
+                <div class="option-card">
+                    <img src="images/payment/visa.png" alt="Card"
+                        onerror="this.src='https://img.icons8.com/color/48/000000/visa.png'">
+                    <div>Credit Card</div>
+                </div>
+                <div class="option-card">
+                    <img src="images/payment/upi.png" alt="UPI"
+                        onerror="this.src='https://img.icons8.com/color/48/000000/upi.png'">
+                    <div>UPI / Google Pay</div>
+                </div>
+                <div class="option-card">
+                    <img src="images/payment/netbanking.png" alt="Netbanking"
+                        onerror="this.src='https://img.icons8.com/color/48/000000/bank.png'">
+                    <div>Net Banking</div>
+                </div>
+                <div class="option-card">
+                    <img src="images/payment/wallet.png" alt="Wallet"
+                        onerror="this.src='https://img.icons8.com/color/48/000000/wallet.png'">
+                    <div>Wallets</div>
+                </div>
+            </div>
+
+            <button class="pay-btn" onclick="completePayment()">Proceed to Pay</button>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get("id");
+        const price = params.get("price");
+
+        if (!price) {
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("orderTotal").innerText = "Total: ₹" + (Math.floor(Number(price))).toLocaleString();
+
+        fetch(`backend/get_product_detail.php?id=${productId}`)
+            .then(res => res.json())
+            .then(p => {
+                document.getElementById("orderProduct").innerText = p.name;
+            });
+
+        function completePayment() {
+            alert("Payment Processed Successfully!");
+            window.location.href = "account.html";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Coat Suit Details | WEDRENT</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="coat-detail.css?v=1772378191">
+  <script src="js/common.js?v=3"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-flex">
+      <div class="logo">
+        WEDRENT
+        <span>Wedding Rentals</span>
+      </div>
+
+      <nav class="nav-container">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="account.html">My Account</a></li>
+          <li><a href="#" class="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumb">
+    Home / Men / Ethnic Wear / Suits & Coats
+  </div>
+  <button class="back-btn" onclick="history.back()">← Back</button>
+
+  <section class="product-wrapper">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+      <div class="image-card">
+        <div class="gallery">
+          <button class="wishlist" onclick="toggleWish(this)">❤</button>
+          <img id="mainImage" src="" alt="Coat Image">
+        </div>
+        <div class="trust-row">
+          <span>✔ 100% Verified</span>
+          <span>✔ Easy Returns</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+
+
+
+      <div class="card">
+        <h1 id="title"></h1>
+        <div class="rating">⭐⭐⭐⭐☆ <span>(210 ratings)</span></div>
+        <div class="price" id="price"></div>
+      </div>
+
+      <div class="card">
+        <p>🚚 Estimated Delivery: <b>4 – 6 Days</b></p>
+        <p>✔ Trusted Partner: BlueDart</p>
+        <p>📞 24/7 Customer Support</p>
+      </div>
+
+      <div class="card">
+        <h3>Select Size</h3>
+        <div class="sizes">
+          <button>XS</button>
+          <button>S</button>
+          <button>M</button>
+          <button>L</button>
+          <button>XL</button>
+          <button>XXL</button>
+        </div>
+        <button class="size-chart-btn" onclick="openSizeChart()">View Size Chart</button>
+      </div>
+
+      <div class="card">
+        <h3>Product Highlights</h3>
+        <ul class="highlight-grid" id="highlights">
+          <!-- Dynamic highlights will be added via JS -->
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Specifications</h3>
+        <table class="specs">
+          <tr>
+            <td>Color</td>
+            <td id="color"></td>
+          </tr>
+          <tr>
+            <td>Fabric</td>
+            <td id="fabric"></td>
+          </tr>
+          <tr>
+            <td>Occasion</td>
+            <td id="occasion"></td>
+          </tr>
+          <tr>
+            <td>Rental Days</td>
+            <td id="rentalDays"></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="action-bar-card card">
+        <div class="action-bar">
+          <button class="cart">Add to Cart</button>
+          <button class="buy">Rent Now</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <section class="section">
+    <h2>Product Description</h2>
+    <p id="description"></p>
+  </section>
+
+  <section class="section">
+    <h2>Customer Reviews</h2>
+    <div id="dynamicReviews">
+      <p style="color: #666; font-style: italic;">Customer reviews will appear here.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Related Suits</h2>
+
+    <div class="related-grid" id="relatedProducts">
+      <!-- Dynamic related products inserted here -->
+    </div>
+  </section>
+
+  <!-- SIZE CHART MODAL -->
+  <div id="sizeChartModal" class="modal" onclick="closeSizeChart()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close" onclick="closeSizeChart()">×</span>
+      <h3>Size Chart</h3>
+      <img src="images/coat_size.jpg" alt="Size Chart">
+    </div>
+  </div>
+
+  <script>
+    function toggleWish(btn) { btn.classList.toggle("active"); }
+    function openSizeChart() { document.getElementById("sizeChartModal").style.display = "flex"; }
+    function closeSizeChart() { document.getElementById("sizeChartModal").style.display = "none"; }
+  </script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    if (!id) {
+      alert("Product ID is missing");
+      window.location.href = "suit.html";
+    }
+
+    // Load Product Data
+    fetch(`backend/get_product_detail.php?id=${id}`)
+      .then(res => res.json())
+      .then(product => {
+        if (product.error) {
+          alert("Suit not found");
+          window.location.href = "suit.html";
+          return;
+        }
+
+        document.getElementById("title").innerText = product.name;
+        document.getElementById("price").innerText = `₹${parseInt(product.price).toLocaleString()} / ${product.rental_days} Days`;
+        document.getElementById("mainImage").src = product.main_image;
+        document.getElementById("color").innerText = product.color || "N/A";
+        document.getElementById("fabric").innerText = product.fabric || "N/A";
+        document.getElementById("occasion").innerText = "Reception/Engagement";
+        document.getElementById("rentalDays").innerText = product.rental_days + " Days";
+        document.getElementById("description").innerText = product.description || "No description available";
+
+        const hlContainer = document.getElementById("highlights");
+        hlContainer.innerHTML = `<li>${product.fabric} Fabric</li><li>${product.color} Color</li><li>Ready to Wear</li>`;
+
+        // Fetch related products
+        return fetch(`backend/get_products.php?category=${product.category}`);
+      })
+      .then(res => res ? res.json() : null)
+      .then(others => {
+        if (!others) return;
+        const related = document.getElementById("relatedProducts");
+        related.innerHTML = "";
+        others.filter(p => p.id != id).sort(() => 0.5 - Math.random()).slice(0, 4).forEach(p => {
+          const div = document.createElement("div");
+          div.className = "related-card";
+          div.innerHTML = `<img src="${p.main_image}" alt="${p.name}"><p>${p.name}</p>`;
+          div.onclick = () => window.location.href = `coat-detail.html?id=${p.id}`;
+          related.appendChild(div);
+        });
+      })
+      .catch(err => {
+        console.error("Error loading product detail:", err);
+      });
+
+    // ADD TO CART BUTTON
+    document.querySelector(".cart").addEventListener("click", function () {
+      const user = checkSession();
+      if (!user) return; // checkSession handles redirect
+
+      console.log("Sending to cart:", { user_id: user.id, product_id: id });
+      const formData = new FormData();
+      formData.append("user_id", user.id);
+      formData.append("product_id", id);
+      // Dummy dates (In real app, these come from input)
+      formData.append("rental_start", "2026-03-01");
+      formData.append("rental_end", "2026-03-04");
+
+      fetch("backend/add_to_cart.php", {
+        method: "POST",
+        body: formData
+      })
+        .then(res => res.json())
+        .then(data => {
+          alert(data.message);
+        })
+        .catch(err => {
+          console.error("Cart Error:", err);
+          alert("Error adding to cart.");
+        });
+    });
+  </script>
+
+
+  <!-- RENTAL FORM MODAL -->
+  <link rel="stylesheet" href="rental-form.css">
+  <div id="rentalModal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 20px;">
+    <div style="background: #fdfdfb; padding: 30px; border-radius: 8px; width: 100%; max-width: 450px; position: relative; max-height: 90vh; overflow-y: auto;">
+      <span onclick="closeRentalModal()" style="position: absolute; top: 0; right: 0; background: #1a1a1a; color: white; padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: bold; text-transform: uppercase;">CLOSE</span>
+      <form id="rentalEnquiryForm" style="margin-top: 15px;">
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Your Name (required)</label>
+          <input type="text" name="name" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Your Email (required)</label>
+          <input type="email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Phone Number (required)</label>
+          <input type="tel" name="phone" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Function Date (required)</label>
+          <input type="date" name="function_date" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Number of Rental Days (required)</label>
+          <input type="number" name="rental_days_count" min="1" max="30" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;" placeholder="e.g. 3">
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Product Name</label>
+          <input type="text" id="modalProductName" name="product_name" readonly style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5; color: #777;">
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Your Address</label>
+          <textarea name="address" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; height: 100px; resize: none;"></textarea>
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #444;">Your Message</label>
+          <textarea name="message" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; height: 100px; resize: none;"></textarea>
+        </div>
+        <button type="submit" class="send-btn" style="background: #1a1a1a; color: white; border: none; padding: 12px 30px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin: 10px 0 0; display: block; text-transform: uppercase; letter-spacing: 1px; font-size: 14px;">SEND ENQUIRY</button>
+      </form>
+    </div>
+  </div>
+<script>
+  window.closeRentalModal = function() {
+    document.getElementById("rentalModal").style.display = "none";
+  };
+
+  document.querySelector(".buy").addEventListener("click", function() {
+    const user = checkSession();
+    if(!user) return;
+    
+    document.getElementById("modalProductName").value = document.getElementById("title").innerText;
+    document.getElementById("rentalModal").style.display = "flex";
+  });
+
+  
+  document.getElementById("rentalEnquiryForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    formData.append("product_id", id);
+    formData.append("user_id", checkSession().id);
+    
+    fetch("backend/submit_rental.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success") {
+            const rawPrice = document.getElementById("price").innerText.split(" ")[0].replace("₹", "").replace(/,/g, "");
+            alert("Inquiry Sent Successfully! Redirecting to Payment Gateway...");
+            window.location.href = "payment.html?id=" + id + "&price=" + rawPrice;
+        } else {
+            alert("Error: " + data.message);
+        }
+    })
+    .catch(err => {
+        console.error("Submission Error:", err);
+        alert("There was an error submitting your inquiry. Please try again.");
+    });
+  });
+
+</script></body>
+
+</html>

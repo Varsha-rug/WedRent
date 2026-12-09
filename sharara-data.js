@@ -1,0 +1,122 @@
+const shararas = [
+  {
+    id: "s1",
+    name: "Royal Blue Embroidered Sharara",
+    image: "images/shararas/s1.jpg",
+    price: "12,500",
+    color: "Royal Blue",
+    fabric: "Silk",
+    occasion: "Wedding",
+    rentalDays: 3,
+    description: "Elegant sharara with intricate embroidery for festive and wedding occasions.",
+    highlights: ["Premium quality", "Handcrafted embroidery", "Comfortable fit"]
+  },
+  {
+    id: "s2",
+    name: "Maroon Velvet Party Sharara",
+    image: "images/shararas/s2.jpg",
+    price: "15,000",
+    color: "Maroon",
+    fabric: "Velvet",
+    occasion: "Party",
+    rentalDays: 3,
+    description: "Luxurious velvet sharara with gold zari detailing, perfect for evening events.",
+    highlights: ["Rich velvet fabric", "Gold zari work", "Elegant flare"]
+  },
+  {
+    id: "s3",
+    name: "Pastel Pink Chikankari Sharara",
+    image: "images/shararas/s3.jpg",
+    price: "10,000",
+    color: "Pastel Pink",
+    fabric: "Cotton Silk",
+    occasion: "Festival",
+    rentalDays: 2,
+    description: "Soft pastel sharara with delicate chikankari embroidery for casual or festive wear.",
+    highlights: ["Lightweight", "Hand-embroidered", "Breathable fabric"]
+  },
+  {
+    id: "s4",
+    name: "Golden Wedding Sharara",
+    image: "images/shararas/s4.jpg",
+    price: "18,000",
+    color: "Gold",
+    fabric: "Silk",
+    occasion: "Wedding",
+    rentalDays: 3,
+    description: "Stunning golden sharara with sequins and mirror work for wedding ceremonies.",
+    highlights: ["Heavy embroidery", "Premium silk", "Bridal-worthy design"]
+  },
+  {
+    id: "s5",
+    name: "Mint Green Party Sharara",
+    image: "images/shararas/s5.jpg",
+    price: "11,500",
+    color: "Mint Green",
+    fabric: "Georgette",
+    occasion: "Party",
+    rentalDays: 2,
+    description: "Flowy georgette sharara in mint green with subtle embroidery for evening parties.",
+    highlights: ["Soft georgette", "Comfortable flare", "Chic style"]
+  },
+  {
+    id: "s6",
+    name: "Ivory Embroidered Sharara",
+    image: "images/shararas/s6.jpg",
+    price: "14,000",
+    color: "Ivory",
+    fabric: "Silk",
+    occasion: "Engagement",
+    rentalDays: 3,
+    description: "Elegant ivory sharara with delicate threadwork, perfect for engagement ceremonies.",
+    highlights: ["Elegant embroidery", "Classic style", "Soft silk fabric"]
+  },
+  {
+    id: "s7",
+    name: "Bright Orange Festive Sharara",
+    image: "images/shararas/s7.jpg",
+    price: "11,000",
+    color: "Orange",
+    fabric: "Cotton Silk",
+    occasion: "Festival",
+    rentalDays: 2,
+    description: "Vibrant orange sharara with festive prints, ideal for traditional celebrations.",
+    highlights: ["Vibrant color", "Festive prints", "Comfortable cotton silk"]
+  },
+  {
+    id: "s8",
+    name: "Sky Blue Designer Sharara",
+    image: "images/shararas/s8.jpg",
+    price: "15,500",
+    color: "Sky Blue",
+    fabric: "Silk",
+    occasion: "Wedding",
+    rentalDays: 3,
+    description: "Designer sky blue sharara with intricate beadwork for weddings and parties.",
+    highlights: ["Designer pattern", "Beadwork detailing", "Premium silk"]
+  },
+  {
+    id: "s9",
+    name: "Red Bridal Sharara",
+    image: "images/shararas/s9.jpg",
+    price: "17,000",
+    color: "Red",
+    fabric: "Velvet",
+    occasion: "Wedding",
+    rentalDays: 3,
+    description: "Classic red bridal sharara with heavy embroidery and embellishments for brides.",
+    highlights: ["Heavy embroidery", "Bridal design", "Velvet premium fabric"]
+  },
+  {
+    id: "s10",
+    name: "Lavender Party Sharara",
+    image: "images/shararas/s10.jpg",
+    price: "12,500",
+    color: "Lavender",
+    fabric: "Georgette",
+    occasion: "Party",
+    rentalDays: 2,
+    description: "Soft lavender sharara with minimal embroidery, perfect for casual parties.",
+    highlights: ["Lightweight", "Comfortable fit", "Elegant flare"]
+  }
+];
